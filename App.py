@@ -50,31 +50,24 @@ st.divider()
 # Pengecekan Anagram
 st.header("2. Pengecek Anagram")
 
-kata1 = st.text_input(
-    "Masukkan kata pertama:",
-    key="kata1"
-)
-
-kata2 = st.text_input(
-    "Masukkan kata kedua:",
-    key="kata2"
-)
+kata1 = st.text_input("Masukkan kata pertama:", key="kata1")
+kata2 = st.text_input("Masukkan kata kedua:", key="kata2")
 
 if st.button("Periksa Anagram"):
-    if kata1.strip() and kata2.strip():
-        hasil1 = bersihkan_kata(kata1)
-        hasil2 = bersihkan_kata(kata2)
+    hasil1 = bersihkan_kata(kata1)
+    hasil2 = bersihkan_kata(kata2)
 
-        if sorted(hasil1) == sorted(hasil2):
-            st.success(
-                f"'{kata1}' dan '{kata2}' adalah Anagram!"
-            )
-        else:
-            st.error(
-                f"'{kata1}' dan '{kata2}' bukan Anagram."
-            )
+    if not hasil1 or not hasil2:
+        st.warning("Masukkan kedua kata terlebih dahulu.")
+
+    elif hasil1 == hasil2:
+        st.info("Kedua kata sama, bukan anagram yang berbeda.")
+
+    elif sorted(hasil1) == sorted(hasil2):
+        st.success("Kedua kata adalah Anagram!")
+
     else:
-        st.warning("Silakan masukkan kedua kata terlebih dahulu.")
+        st.error("Kedua kata bukan Anagram.")
 
 st.divider()
 
